@@ -53,3 +53,8 @@ https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-se
 
 `:'<,'>norm! @a` Visual select lines, then `:norm! @a` to run macro in register `a` on all selected lines
 
+# [LSP] C++
+To make the [clangd](https://clangd.llvm.org/) LSP work I need to have the `compile_commands.json`.
+In CMake this can be done as `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1`.
+
+If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC`.
