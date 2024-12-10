@@ -53,7 +53,36 @@ https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-se
 
 `:'<,'>norm! @a` Visual select lines, then `:norm! @a` to run macro in register `a` on all selected lines
 
-# [LSP] C++
+# LSP
+## Per-project settings
+neovim allows executing files in the cwd named `.nvim.lua` on startup.
+This will run after normal init.
+
+`vim.o.exrc = true`
+
+Disable all-targets for rust-analyzer, for example when working on embedded projects.
+```lua
+local lspconfig = require('lspconfig')
+
+local capabilities = lspconfig.rust_analyzer.manager.config.capabilities
+-- Could be used to change existing settings instead of redefining them all like we do here
+-- local existing_settings = lspconfig.rust_analyzer.manager.config.settings
+local on_attach = lspconfig.rust_analyzer.manager.config.on_attach
+
+-- Overrides any existing setup of rust-analyzer
+lspconfig.rust_analyzer.setup {
+  capabilities = capabilities,
+  on_attach = on_attach,
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = {
+        allTargets = false,
+      }
+    },
+  }
+}
+```
+## C++
 To make the [clangd](https://clangd.llvm.org/) LSP work I need to have the `compile_commands.json`.
 In CMake this can be done as `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1`.
 
