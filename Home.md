@@ -4,4 +4,4 @@ This is a free-form brain dump of information I collect and think I'll find usef
 
 Generic topics get their own page, check the TOC on the right, with headings per sub-topic.
 
-Feedback is welcome, so if you find anything that is wrong, or know of a better way, open a discussion.
+Feedback is welcome, so if you find anything that is wrong, or know of a better way, open a [discussion](https://github.com/AllexVeldman/techwiki/discussions/new/choose).
