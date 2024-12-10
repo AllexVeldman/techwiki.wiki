@@ -1,0 +1,2 @@
+- Wasp nests are only used once
+- Vinegar and tomato plant branches repel wasps
