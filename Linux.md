@@ -27,8 +27,8 @@ Some errors I encountered:
 2. `Bad server host key: Invalid key length`
 3. `ssh_dispatch_run_fatal: Connection to 192.168.0.12 port 22: error in libcrypto`
 
-To solve (1), allow `ssh-rsa` using `-oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedKeyTypes=+ssh-rsa`.
-To solve (2), check the keylength: `ssh-keyscan 192.168.2.18 | ssh-keygen -lf -` then use `-oRSAMinSize=<key length>`
+To solve (1), allow `ssh-rsa` using `-oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedKeyTypes=+ssh-rsa`.  
+To solve (2), check the keylength: `ssh-keyscan 192.168.2.18 | ssh-keygen -lf -` then use `-oRSAMinSize=<key length>`  
 To solve (3), create a `openssl.cnf`:
 ```
 .include /etc/ssl/openssl.cnf
