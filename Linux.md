@@ -17,3 +17,24 @@ When run non-privileged containers, accessing mounted volumes will cause a `perm
 
 To verify if this is the case, check `sudo ausearch -m avc -ts recent`.
 To remedy we can tell docker to relabel the volumes: https://docs.docker.com/engine/storage/bind-mounts/#configure-the-selinux-label
+
+# SSH
+## SSH into a machine that is running an old openssl version.
+Newer openssl versions disallow some older key types/lengths.
+Some errors I encountered:
+
+1. `Unable to negotiate with 192.168.0.12 port 22: no matching host key type found. Their offer: ssh-rsa,ssh-dss`
+2. `Bad server host key: Invalid key length`
+3. `ssh_dispatch_run_fatal: Connection to 192.168.0.12 port 22: error in libcrypto`
+
+To solve (1), allow `ssh-rsa` using `-oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedKeyTypes=+ssh-rsa`.
+To solve (2), check the keylength: `ssh-keyscan 192.168.2.18 | ssh-keygen -lf -` then use `-oRSAMinSize=<key length>`
+To solve (3), create a `openssl.cnf`:
+```
+.include /etc/ssl/openssl.cnf
+[openssl_init]
+alg_section = evp_properties
+[evp_properties]
+rh-allow-sha1-signatures = yes
+```
+And run ssh with `OPENSSL_CONF=<path to file>/openssl.cnf ssh `
