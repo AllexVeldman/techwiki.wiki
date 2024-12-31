@@ -38,7 +38,8 @@ If the selection has surrounding content on the same line this seems to not work
 # [Macro] Surround visual selected text
 - Select text to surround
 - `q1` start recording macro `1`
-- `c<prefix><C-R>"<suffix>`
+- `c<prefix><C-R>"<suffix><Esc>`
+- `q` stop recording
 
 # Show current LSP capabilities
 `:lua =vim.lsp.get_active_clients()[1].server_capabilities`
