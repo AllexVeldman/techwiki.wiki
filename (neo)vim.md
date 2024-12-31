@@ -35,10 +35,15 @@ If the selection has surrounding content on the same line this seems to not work
 - 'n' to go to the next hit
 - '.' to repeat the edit
 
+# [Macro] Surround visual selected text
+- Select text to surround
+- `q1` start recording macro `1`
+- `c<prefix><C-R>"<suffix>`
+
 # Show current LSP capabilities
 `:lua =vim.lsp.get_active_clients()[1].server_capabilities`
 
-# Do math on a number
+# [Macro] Do math on a number
 `qa"xywciw<C-R>=@x*0.8<CR><ESC>q`
 - `qa` (optional) start recording macro `a`
 - `"xyw` yank word into buffer `x`
