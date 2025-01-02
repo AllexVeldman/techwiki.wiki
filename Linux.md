@@ -1,4 +1,4 @@
-## Docker
+# Docker
 Fedora includes podman, which can be set up to act like docker.
 To run `docker compose`, there needs to be a wrapper to handle the compose files.
 podman-compose would do it, if it had support for the `--wait` option.
@@ -6,7 +6,7 @@ podman-compose would do it, if it had support for the `--wait` option.
 docker-compose works, I just copied the executable into `~/.docker/cli-plugins/docker-compose`.
 Can't remember where the executable came from though..
 
-### Podman daemon
+## Podman daemon
 To auto-start the podman daemon whenever something connects to a socket ,you'll need to enable the `podman.socket` service `systemctl enable --user podman.socket`.
 This will trigger `podman.service`.
 To check it's status: `systemctl status --user podman.service`
@@ -38,3 +38,19 @@ alg_section = evp_properties
 rh-allow-sha1-signatures = yes
 ```
 And run ssh with `OPENSSL_CONF=<path to file>/openssl.cnf ssh `
+
+# Power
+`powertop` tab to "tunables" tab, this shows the devices that don't have their power management set to auto.
+https://www.kernel.org/doc/html/v4.12/driver-api/pm/devices.html#sys-devices-power-control-files
+
+You can use udev to set `power/control` settings:
+
+`/etc/udev/rules.d/10-runtime-pm.rules`:
+```
+SUBSYSTEM!="pci", GOTO="power_runtime_rules_end"
+ACTION!="add", GOTO="power_runtime_rules_end"
+
+ATTR{power/control}=="*", ATTR{power/control}="auto"
+
+LABEL="power_runtime_rules_end"
+```
