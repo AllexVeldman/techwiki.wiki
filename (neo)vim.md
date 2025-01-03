@@ -93,3 +93,7 @@ To make the [clangd](https://clangd.llvm.org/) LSP work I need to have the `comp
 In CMake this can be done as `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1`.
 
 If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC`.
+
+# Show whitespace characters
+- `:set list` enable list mode
+- `:set listchars ` to change what to show, see `:h listchars`
