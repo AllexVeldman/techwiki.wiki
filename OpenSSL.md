@@ -12,7 +12,7 @@ openssl pkcs12 -in pkcs12.pem -export -out pkcs12.p12
 ```
 
 ```
-curl --cert-type P12 --cert ha.vdl-veldman.com_pkcs12.p12:<password> <host>'
+curl --cert-type P12 --cert pkcs12.p12:<password> <host>'
 ```
 
 ## Firefox
