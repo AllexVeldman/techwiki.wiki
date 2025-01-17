@@ -18,4 +18,6 @@ This information is not exposed as a metric.
 ### Number of samples scraped
 rule evaluation duration can be affected by the number of samples to go through
 
-`scrape_samples_scraped`, 
+`scrape_samples_scraped` and `scrape_samples_post_metric_relabeling` can help here.
+
+https://prometheus.io/docs/concepts/jobs_instances/
