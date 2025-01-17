@@ -4,6 +4,9 @@ If prometheus scrapes the k8s metrics (https://kubernetes.io/docs/reference/inst
 `apiserver_requested_deprecated_apis`
 
 ## Slow rule evaluations
-When `PrometheusMissingRuleEvaluations` alert hits, find the offending rule(s) with:
+When `PrometheusMissingRuleEvaluations` alert hits, find the offending rule group with:
 
 `prometheus_rule_group_last_duration_seconds > 1`
+
+Then in the Prometheus UI under "Rule Health" you'll find the duration and health of each rule in each rule group.
+This information is not exposed as a metric.
