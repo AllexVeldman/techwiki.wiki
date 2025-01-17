@@ -10,3 +10,5 @@ When `PrometheusMissingRuleEvaluations` alert hits, find the offending rule grou
 
 Then in the Prometheus UI under "Rule Health" you'll find the duration and health of each rule in each rule group.
 This information is not exposed as a metric.
+
+https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#failed-rule-evaluations-due-to-slow-evaluation
