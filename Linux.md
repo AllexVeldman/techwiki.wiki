@@ -67,4 +67,4 @@ Scan for IPs on a subnet, no port scan.
 after running this, `arp -a` will show a lot more devices since we had recent contact.
 
 # Watch parent process tree
-`watch "ps fx -p $PPID | grep $PPID -m 1 -A 10"`
+`watch "ps afx -p $PPID | grep $PPID -m 1 -A 10"`
