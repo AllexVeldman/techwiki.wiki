@@ -65,3 +65,6 @@ Scan for IPs on a subnet, no port scan.
 `nmap -sn <ip>/24`
 
 after running this, `arp -a` will show a lot more devices since we had recent contact.
+
+# Watch parent process tree
+`watch "ps fx -p $PPID | grep $PPID -m 1 -A 10"`
