@@ -19,6 +19,17 @@ To verify if this is the case, check `sudo ausearch -m avc -ts recent`.
 To remedy we can tell docker to relabel the volumes: https://docs.docker.com/engine/storage/bind-mounts/#configure-the-selinux-label
 
 # SSH
+## disable gnome-keyring ssh-agent
+On Fedora gnome-keyring is installed and it's ssh-agent is running on startup.
+If you also have `openssh` installed this will results in an `agent refused operation` error when using an SSH host which you have both private and public key for in `~/.ssh/`.
+
+To stop the gnome-keyring from messing up, disable its autostart entry:
+- `cp /etc/xdg/autostart/gnome-keyring-ssh.desktop ~/.config/autostart/`
+- Add `Hidden=true` to the `~/.config/autostart/gnome-keyring-ssh.desktop`
+
+https://wiki.gnome.org/Projects(2f)GnomeKeyring(2f)Ssh.html
+https://askubuntu.com/questions/580783/cant-get-rid-of-gnome-ssh-agent/585212#585212
+
 ## SSH into a machine that is running an old openssl version.
 Newer openssl versions disallow some older key types/lengths.
 Some errors I encountered:
