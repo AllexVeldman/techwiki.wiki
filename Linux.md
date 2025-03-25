@@ -21,6 +21,8 @@ To remedy we can tell docker/podman to relabel the volumes: https://docs.docker.
 Rootless containers with non-root user causes extra issues for bind mounts since the owner does not match.
 using `:U` lets podman chown all files/dirs in the mount: https://docs.podman.io/en/latest/markdown/podman-run.1.html#volume-v-source-volume-host-dir-container-dir-options
 
+https://www.redhat.com/en/blog/debug-rootless-podman-mounted-volumes
+
 # SSH
 ## disable gnome-keyring ssh-agent
 On Fedora gnome-keyring is installed and it's ssh-agent is running on startup.
