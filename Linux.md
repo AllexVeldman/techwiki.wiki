@@ -12,7 +12,7 @@ This will trigger `podman.service`.
 To check it's status: `systemctl status --user podman.service`
 
 # SELinux
-## Docker container volumes
+## Docker container bind-mount volumes
 When run non-privileged containers, accessing mounted volumes will cause a `permission denied` error.
 
 To verify if this is the case, check `sudo ausearch -m avc -ts recent`.
@@ -20,6 +20,11 @@ To remedy we can tell docker/podman to relabel the volumes: https://docs.docker.
 
 Rootless containers with non-root user causes extra issues for bind mounts since the owner does not match.
 using `:U` lets podman chown all files/dirs in the mount: https://docs.podman.io/en/latest/markdown/podman-run.1.html#volume-v-source-volume-host-dir-container-dir-options
+
+Then, to make matters worse, if you need to move files into a mounted volume from the host, for example when downloading a file,
+this file will not be properly relabeled, since it is moved.
+To check if this is what is happening, check the labels of the old and new files using `ll -Z`.
+I've not found a proper solution for this one so if I need to replace/add files in a mounted volume, like when developing grafana dashboards, I run the container privileged..
 
 https://www.redhat.com/en/blog/debug-rootless-podman-mounted-volumes
 
