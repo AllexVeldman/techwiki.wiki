@@ -97,3 +97,7 @@ If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC
 # Show whitespace characters
 - `:set list` enable list mode
 - `:set listchars ` to change what to show, see `:h listchars`
+
+# Make regex regex again
+When searching, start the search with `\v` to use "very magic" mode.
+https://neovim.io/doc/user/pattern.html#%2Fmagic
