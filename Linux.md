@@ -91,3 +91,7 @@ after running this, `arp -a` will show a lot more devices since we had recent co
 `watch "ps afx -p $PPID | grep $PPID -m 1 -A 10"`
 or
 `pstree $PPID -Tp`
+
+# Camera controls
+`guvcview` install using dnf, not flatpack.
+Fixes the red face of the hardware defaults in a framework laptop.
