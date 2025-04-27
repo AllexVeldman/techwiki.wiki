@@ -95,3 +95,6 @@ or
 # Camera controls
 `guvcview` install using dnf, not flatpack.
 Fixes the red face of the hardware defaults in a framework laptop.
+
+# Add zero-padded index to files in directory
+`ls -v | cat -n | while read n f; do mv -n "$f" "$(printf "%02d" $n) $f"; done`
