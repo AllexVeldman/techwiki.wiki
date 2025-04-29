@@ -12,6 +12,9 @@ open both files side-by-side (`C-w v`)
 - on a conflict `d2o` to pick the left, `d3o` to pick th right.
 - `Ctrl-w o` to close all other windows
 
+# wrap/unwrap lines
+`:set nowrap`
+
 # plugin changed setting
 To find what is changing a setting, run `:verbose set <setting>`.
 This will show what last set the value, for example:
