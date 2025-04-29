@@ -35,6 +35,9 @@ If the selection has surrounding content on the same line this seems to not work
 - 'n' to go to the next hit
 - '.' to repeat the edit
 
+## replace all
+`:%s/pattern/replace/g`
+
 # [Macro] Surround visual selected text
 - Select text to surround
 - `q1` start recording macro `1`
