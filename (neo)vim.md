@@ -47,6 +47,14 @@ If the selection has surrounding content on the same line this seems to not work
 - `c<prefix><C-R>"<suffix><Esc>`
 - `q` stop recording
 
+For example, to wrap selection in `$``$` when working on LaTex in github markdown:
+```q1c$`<C-R>"`$<Esc>q```
+
+## Same thing, as a keymap
+This tends to work a little more stable than the macro version.
+
+```vim.keymap.set('v', '4', 'c$`<C-r>"`$<Esc>', { desc = 'Wrap selection with $``$' })```
+
 # Show current LSP capabilities
 `:lua =vim.lsp.get_active_clients()[1].server_capabilities`
 
