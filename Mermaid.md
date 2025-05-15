@@ -37,5 +37,5 @@ flowchart LR
 ```mermaid
 flowchart LR
     A["$$f_i$$"]
-    A-->C
+    A-->C["C<hr>"]
 ```
