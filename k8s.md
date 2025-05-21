@@ -1,3 +1,35 @@
+## Istio
+### Prometheus scraping with mTLS
+Prometheus scrapes endpoints, so IP addresses, Istio deals with services.
+This means that if you have mTLS enabled for your workload, the proxy will intercept prometheus requests
+and reject them due to the missing client certificate.
+
+At this point there is 2 things you can do:
+1. provide prometheus with the client certificate from the sidecar, instructions can be found [here](https://istio.io/latest/docs/ops/integrations/prometheus/#tls-settings).
+2. disable mTLS for the metrics port.
+
+option 1 only works if the application pod exposes the metrics over plaintext.
+If the metrics are TLS encrypted you need option 2 since we can't make prometheus encrypt twice.
+
+Example disabling mTLS for port 9000 on a keycloak pod:
+```yaml
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: keycloak-metrics
+spec:
+  mtls:
+    # inherit mTLS settings if set
+    mode: UNSET
+  portLevelMtls:
+    # disable mTLS on port 9000
+    '9000':
+      mode: DISABLE
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: keycloak
+```
+
 ## Statefullset resize volume
 Statefullsets don't update the existing PVC if you change the template.
 
