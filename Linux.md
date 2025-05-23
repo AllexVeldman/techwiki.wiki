@@ -76,6 +76,9 @@ ATTR{power/control}=="*", ATTR{power/control}="auto"
 LABEL="power_runtime_rules_end"
 ```
 
+#Scan wifi channels
+`nmcli dev wifi list`
+
 # IP
 Add additional IP to interface, for example to connect to a device with static IP in different subnet.
 `ip addr add <ip>/24 dev <network device name>`
