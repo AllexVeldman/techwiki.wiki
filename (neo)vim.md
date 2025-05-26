@@ -55,9 +55,6 @@ This tends to work a little more stable than the macro version.
 
 ```vim.keymap.set('v', '4', 'c$`<C-r>"`$<Esc>', { desc = 'Wrap selection with $``$' })```
 
-# Show current LSP capabilities
-`:lua =vim.lsp.get_active_clients()[1].server_capabilities`
-
 # [Macro] Do math on a number
 `qa"xywciw<C-R>=@x*0.8<CR><ESC>q`
 - `qa` (optional) start recording macro `a`
@@ -74,6 +71,10 @@ https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-se
 `:'<,'>norm! @a` Visual select lines, then `:norm! @a` to run macro in register `a` on all selected lines
 
 # LSP
+
+# Show current LSP capabilities
+`:lua =vim.lsp.get_active_clients()[1].server_capabilities`
+
 ## Per-project settings
 neovim allows executing files in the cwd named `.nvim.lua` on startup.
 This will run after normal init.
@@ -111,6 +112,31 @@ If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC
 # Show whitespace characters
 - `:set list` enable list mode
 - `:set listchars ` to change what to show, see `:h listchars`
+
+# DAP
+## Per-project debug configurations
+nvim-dap loads configurations from `./.vscode/launch.json` when invoked with `dap.continue()`.
+Format of this file and more info: `:help dap-configuration`
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "python",
+      "name": "foo",
+      "request": "launch",
+      "args": [
+        "--help"
+      ],
+      "justMyCode": false,
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "program": "foo.py"
+    }
+  ]
+}
+```
 
 # Make regex regex again
 When searching, start the search with `\v` to use "very magic" mode.
