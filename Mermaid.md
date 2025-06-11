@@ -34,8 +34,14 @@ flowchart LR
 ## Math
 [mermaid support Katex](https://mermaid.js.org/config/math.html) but as long as below does not render, GitHub does not.
 
+<pre>
 ```mermaid
 flowchart LR
     A["$$f_i$$"]
-    A-->C["C<hr>"]
+```
+</pre>
+
+```mermaid
+flowchart LR
+    A["$$f_i$$"]
 ```
