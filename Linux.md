@@ -6,7 +6,17 @@ podman-compose would do it, if it had support for the `--wait` option.
 docker-compose works, I just copied the executable into `~/.docker/cli-plugins/docker-compose`.
 executable: https://github.com/docker/compose
 
-## Podman daemon
+## Podman
+### Can't connect to host after IP change
+If your containers connect to the host using `host.containers.internal` or `host.docker.internal` this connection can fail once the host IP changes.
+
+The IP used is the IP when `pasta` is started, which is started as part of the network bridge.
+To remedy this, remove all containers that use the network and the network itself, the recreate them.
+or when using docker-compose files: `docker compose down && docker compose up -d`
+
+ref: https://github.com/containers/podman/issues/24970
+
+### daemon
 To auto-start the podman daemon whenever something connects to a socket ,you'll need to enable the `podman.socket` service `systemctl enable --user podman.socket`.
 This will trigger `podman.service`.
 To check it's status: `systemctl status --user podman.service`
