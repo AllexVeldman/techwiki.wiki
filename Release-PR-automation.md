@@ -1,3 +1,0 @@
-- https://github.com/changesets/action
-- https://github.com/googleapis/release-please
-- https://towncrier.readthedocs.io/en/stable/tutorial.html
