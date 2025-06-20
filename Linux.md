@@ -70,6 +70,9 @@ rh-allow-sha1-signatures = yes
 ```
 And run ssh with `OPENSSL_CONF=<path to file>/openssl.cnf ssh `
 
+## Kill ssh session that lost it's connection
+<kbd>Enter</kbd> <kbd>~</kbd> <kbd>.</kbd>
+
 # Power
 `powertop` tab to "tunables" tab, this shows the devices that don't have their power management set to auto.
 https://www.kernel.org/doc/html/v4.12/driver-api/pm/devices.html#sys-devices-power-control-files
