@@ -38,7 +38,15 @@ Mark all ports connecting to VLAN-unaware devices as `untagged` and assign them 
 If all is set up correctly you'll be able to configure your DHCP servers (one for each VLAN) and firewall zones/rules, all on a single router.
 
 ## Firewall
-TODO
+DO NOT REMOVE ALL ZONES FROM ALL INTERFACES AND SET DEFAULT `input` TO `REJECT`!!!!
+This will lock you out of the device...
+
+To recover from this, power-cycle the device, wait for a rapid blinking of one of the lights and press any button.
+My EAP615 had a very short window right at the start where it would blink slowly, **this is not the correct blink**.  
+If you did it right, the blinking will start to go faster.  
+If you did it wrong, the blinking will go slower, then solid.  
+
+Afterwards you can log into the device on `ssh root@192.168.1.1` to fix your config.
 
 ## Single-port device backup
 Note that upstream devices need to match the tagged vlan setup to work properly, if the upstream device does not have the same VLAN ID on its port configured as `tagged` the traffic will fail.
