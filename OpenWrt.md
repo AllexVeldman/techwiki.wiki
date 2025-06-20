@@ -1,0 +1,59 @@
+At the time of writing I'm running OpenWrt 24.10
+
+# VLAN
+To create VLANs,  
+- `Network > Interfaces > Devices` select (or create if it does not exist) `br-lan > Configure`.
+- Ensure all ports you want to use with VLANs are in the bridge device.
+- `Bridge VLAN filtering > enable`
+- Add the VLANs, don't use VLAN 1 or 2, as they are the default lan and wan VLAN IDs on some devices
+  - I use ID 10 with subnet `*.*.1.*` for LAN, and 30 with `*.*.3.*` and up for other things, this is mainly because all my static IPs were already assigned in the `1.*` subnet and I did not want to reassign everything.
+
+If you checked `local`, this will create devices `br-lan.<vlan id>` which we can assign to an interface.
+
+- `not member`: output traffic with the corresponding VLAN ID won't be able to use this port
+- `tagged`: output traffic with the corresponding VLAN ID is allowed on this port
+- `untagged`: output traffic is stripped from its corresponding VLAN ID (think user-devices like laptops since they are not VLAN aware)
+- `is Primary VLAN`: input traffic on this port, that is untagged, will receive the corresponding VLAN ID (aka PVID), this basically adds
+  user-devices to a VLAN  
+    Seems to have no effect on `tagged` ports
+
+wifi traffic is always untagged and assigned to an interface, since the interface is assigned to a VLAN it is able to access what was configured for that VLAN on the bridge device.
+
+2 VLANs, `10` and `30`, `lan0` carries both VLANs tagged upstream,
+the other ports are only used in VLAN `10` for VLAN-unaware devices:
+
+![image](https://github.com/user-attachments/assets/6eb06639-466c-4b74-a9ab-e54c1afadf48)
+
+Both VLANs have their own interface with each a separate wifi SSID:
+
+![image](https://github.com/user-attachments/assets/0757f070-baee-462b-9228-4e8c7659f843)
+
+
+## Upstream
+If there are any devices upstream you'll have to match the VLAN settings on those devices, so they have to be VLAN aware.
+mark any ports connected between devices as `tagged` for all the VLANs they will carry.
+
+Mark all ports connecting to VLAN-unaware devices as `untagged` and assign them a VLAN ID (PVID).
+
+If all is set up correctly you'll be able to configure your DHCP servers (one for each VLAN) and firewall zones/rules, all on a single router.
+
+## Firewall
+TODO
+
+## Single-port device backup
+Note that upstream devices need to match the tagged vlan setup to work properly, if the upstream device does not have the same VLAN ID on its port configured as `tagged` the traffic will fail.
+
+On single-port devices this means that if you only configure the used VLANs, it's only port will only accept tagged traffic, blocking you out of connecting to the device directly on the same port.
+
+To remedy this you can add a `management` VLAN ID (I use 99) which is `untagged` and `primary` on that port.
+![image](https://github.com/user-attachments/assets/699cf53a-caa5-4ada-a751-95c2843eb5de)
+
+Then add a `management` interface with:
+- `br-lan.99` assigned to it.
+- DHCP server enabled
+- static IP
+
+I added a firewall zone that restricts this interface to just the device itself, but you could also assign it to your lan zone if you wanted to.
+![image](https://github.com/user-attachments/assets/6e8fecdf-c484-46b9-8235-e8b58a3631e0)
+
+Now, if you plug in your laptop into the port, your laptop will get an IP from the management interface, any traffic will get VLAN ID 99, and your will be able to connect to the device (and any other devices you allowed in your firewall settings).
