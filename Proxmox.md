@@ -14,3 +14,51 @@ Since the port on the switch is still 'untagged' this will remove access to your
 Once you switch the port on your switch to 'tagged', you'll regain access to the guests, but you'll lose access to the management UI, if you are accessing proxmox from a VLAN, since it is on the default VLAN 1.
 
 To retain access, add a Linux VLAN with the name `vmbr0.<vlan id>` and assign it an IP before switching to 'tagged'.
+
+# fstrim
+When data gets deleted in an LXC container LVM-Thin disk, it is not released back to the host.
+To actually release the data, run `pct fstrim <container ID>` on the host.
+
+I set up a systemd unit on the host to run `pct fstrim` every week.
+Most is a copy of `/lib/systemd/system/fstrim.*`
+
+`/etc/systemd/system/pct-fstrim.timer`
+```ini
+[Unit]
+Description=Discard unused LXC container blocks once a week
+Documentation=man:fstrim
+ConditionVirtualization=!container
+ConditionPathExists=!/etc/initrd-release
+
+[Timer]
+OnCalendar=weekly
+AccuracySec=1h
+Persistent=true
+RandomizedDelaySec=6000
+
+[Install]
+WantedBy=timers.target
+```
+
+`/etc/systemd/system/pct-fstrim.service`
+```ini
+[Unit]
+Description=Discard unused blocks from LXC containers
+Documentation=man:fstrim(8)
+ConditionVirtualization=!container
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c "/usr/sbin/pct list | /usr/bin/awk '/^[0-9]/ {print $1}' | /usr/bin/xargs --max-args 1 /usr/sbin/pct fstrim"
+PrivateDevices=no
+PrivateNetwork=no
+PrivateUsers=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@default @file-system @basic-io @system-service @mount
+```
+
+Enable and start the timer.  
+`systemctl enable --now pct-fstrim.timer`
