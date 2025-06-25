@@ -41,6 +41,13 @@ If the selection has surrounding content on the same line this seems to not work
 ## replace all
 `:%s/pattern/replace/g`
 
+### Make regex regex again
+When searching, start the search with `\v` to use "very magic" mode.
+https://neovim.io/doc/user/pattern.html#%2Fmagic
+
+### Match `*` non-greedy
+use `{-}` instead of `*` when using `\v`
+
 # [Macro] Surround visual selected text
 - Select text to surround
 - `q1` start recording macro `1`
@@ -137,7 +144,3 @@ Format of this file and more info: `:help dap-configuration`
   ]
 }
 ```
-
-# Make regex regex again
-When searching, start the search with `\v` to use "very magic" mode.
-https://neovim.io/doc/user/pattern.html#%2Fmagic
