@@ -1,4 +1,5 @@
 # ESPHome
 ## Firewall
-native API: TCP 6053
-mDNS: UDP 5353
+
+- native API: `TCP 6053`
+- mDNS: `UDP 5353`
