@@ -14,6 +14,35 @@ Since the port on the switch is still 'untagged' this will remove access to your
 Once you switch the port on your switch to 'tagged', you'll regain access to the guests, but you'll lose access to the management UI, if you are accessing proxmox from a VLAN, since it is on the default VLAN 1.
 
 To retain access, add a Linux VLAN with the name `vmbr0.<vlan id>` and assign it an IP before switching to 'tagged'.
+Also remove the static IP/gateway for the non-vlan interface.
+
+I ran into the issue that on reboot I lost access to the proxmox host, after switching the port to untagged and back to tagged I would get access to the host back.
+
+It might have something to do with the configured VLANs on the interface (https://forum.proxmox.com/threads/no-vlan-connection-after-reboot.138548/) below I limit the VLANs to `2-100`, it seems to work but only did a single reboot since, so will see if this solved it.
+
+`/etc/network/interfaces`
+```ini
+auto lo
+iface lo inet loopback
+
+iface eno1 inet manual
+
+auto vmbr0
+iface vmbr0 inet manual
+        bridge-ports eno1
+        bridge-stp off
+        bridge-fd 0
+        bridge-vlan-aware yes
+        bridge-vids 2-100
+
+auto vmbr0.10
+iface vmbr0.10 inet static
+        address 192.168.1.8/24
+        gateway 192.168.1.1
+#IP for Host on VLAN 10
+
+source /etc/network/interfaces.d/*
+```
 
 # fstrim
 When data gets deleted in an LXC container LVM-Thin disk, it is not released back to the host.
