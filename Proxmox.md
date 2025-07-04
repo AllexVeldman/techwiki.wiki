@@ -91,3 +91,10 @@ SystemCallFilter=@default @file-system @basic-io @system-service @mount
 
 Enable and start the timer.  
 `systemctl enable --now pct-fstrim.timer`
+
+# LXC loses IP
+It seems proxmox does not clean up container interfaces when adding then removing them in the GUI.
+I ran into an `eth1` defined in `/etc/network/interfaces` within the container while that interface did not exist in the proxmox gui,
+resulting in errors in the `networking.service` unit on boot preventing the network interface from coming up.
+
+Removing the entry manually solved the issue.
