@@ -65,3 +65,15 @@ I added a firewall zone that restricts this interface to just the device itself,
 ![image](https://github.com/user-attachments/assets/6e8fecdf-c484-46b9-8235-e8b58a3631e0)
 
 Now, if you plug in your laptop into the port, your laptop will get an IP from the management interface, any traffic will get VLAN ID 99, and your will be able to connect to the device (and any other devices you allowed in your firewall settings).
+
+## mDNS
+With VLANs you'll have to repeat the broadcast messages into each VLAN for mDNS to work.
+
+ref: https://blog.christophersmart.com/2020/03/30/resolving-mdns-across-vlans-with-avahi-on-openwrt/
+
+In summary:
+- install `avahi-daemon-service-http`
+- edit `/etc/avahi/avahi-daemon.conf` so `enable-reflector=yes`
+- `/etc/init.d/avahi-daemon start`
+- `/etc/init.d/avahi-daemon enable`
+- reboot openwrt
