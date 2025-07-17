@@ -74,6 +74,6 @@ ref: https://blog.christophersmart.com/2020/03/30/resolving-mdns-across-vlans-wi
 In summary:
 - install `avahi-daemon-service-http`
 - edit `/etc/avahi/avahi-daemon.conf` so `enable-reflector=yes`
-- `/etc/init.d/avahi-daemon start`
+- `/etc/init.d/avahi-daemon start` (don't think this is needed when restarting..)
 - `/etc/init.d/avahi-daemon enable`
 - reboot openwrt
