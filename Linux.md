@@ -1,3 +1,12 @@
+# Simple live-reloading webserver
+When editing an HTML website you can get a live-reloading preview using [live-server](https://github.com/tapio/live-server)
+
+`npx live-server <dir>`
+
+If you have a build-step, combine it with [entr](https://github.com/eradman/entr) to rebuild when the source changes.
+
+`find <src>/ | entr -s '<build cmd>'`
+
 # Docker
 Fedora includes podman, which can be set up to act like docker.
 To run `docker compose`, there needs to be a wrapper to handle the compose files.
