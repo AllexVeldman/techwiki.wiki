@@ -77,3 +77,20 @@ In summary:
 - `/etc/init.d/avahi-daemon start` (don't think this is needed when restarting..)
 - `/etc/init.d/avahi-daemon enable`
 - reboot openwrt
+
+# Wireguard
+https://www.wireguard.com/#conceptual-overview
+
+`AllowedIPs` acts both as a routing table and access control, on both sides of the tunnel.
+
+On the "client", when making a request, `AllowedIPs` determines if and to what Peer the request should be sent.
+So `AllowedIPs = 0.0.0.0/0, ::/0` would route all IPv4 and IPv6 requests to the configured Peer.
+
+On the "server", when a request comes in from a client over the wireguard interface, the `AllowedIPs` determines if that clients IP is allowed to make requests from that interface. So if the client has an IP of `192.168.6.2`, `AllowedIPs = 192.168.6.1/24` would allow the request to continue. 
+
+This works both ways, so adding `AllowedIPs = 0.0.0.0/0` on the "server" side would route all traffic originating at the server to the configured peer. So don't do this on your main router as it will kill your access to the router itself, don't ask how I know.
+
+To run a wireguard server on your OpenWrt router:
+(https://openwrt.org/docs/guide-user/services/vpn/wireguard/server#luci_web_interface_instructions)
+
+One thing I noticed is that you'll need to restart the created interface when making changes.
