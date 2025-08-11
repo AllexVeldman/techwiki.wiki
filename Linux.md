@@ -124,6 +124,12 @@ Fixes the red face of the hardware defaults in a framework laptop.
 # Add zero-padded index to files in directory
 `ls -v | cat -n | while read n f; do mv -n "$f" "$(printf "%02d" $n) $f"; done`
 
+# Edit filenames in vim
+- `ls | vim -`
+- `:%s/.*/mv "&" "&"/`
+- make edits as needed
+- `:%!sh`
+
 # Storage
 ## List disk blocks and mountpoints
 `lsblk`
