@@ -127,3 +127,6 @@ Fixes the red face of the hardware defaults in a framework laptop.
 # Storage
 ## List disk blocks and mountpoints
 `lsblk`
+
+# Arange windows
+There are a whole bunch of tiling gnome extensions and window managers, but I like the `Tactile` GNOME extension due to its simplicity.
