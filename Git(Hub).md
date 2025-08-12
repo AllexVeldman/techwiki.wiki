@@ -47,3 +47,4 @@ _endgroup:
 virtualenv: (_group "virtualenv") && _endgroup
     poetry sync
 ```
+<img width="261" height="40" alt="image" src="https://github.com/user-attachments/assets/5b60c889-39d7-4d31-a0bd-fb590e1cb6ee" />
