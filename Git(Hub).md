@@ -34,3 +34,16 @@ repos:
 - https://github.com/changesets/action
 - https://github.com/googleapis/release-please
 - https://towncrier.readthedocs.io/en/stable/tutorial.html
+
+# Add GitHub Actions log groups to justfile
+```justfile
+# Helper to output github log grouping when run in a github workflow
+_group name:
+    @echo "{{ if env_var_or_default("GITHUB_WORKFLOW", "") != "" { "::group::"+name } else { "" } }}"
+
+_endgroup:
+    @echo "{{ if env_var_or_default("GITHUB_WORKFLOW", "") != "" { "::endgroup::" } else { "" } }}"
+
+virtualenv: (_group "virtualenv") && _endgroup
+    poetry sync
+```
