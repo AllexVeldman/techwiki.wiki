@@ -8,12 +8,20 @@ If you have a build-step, combine it with [entr](https://github.com/eradman/entr
 `find <src>/ | entr -s '<build cmd>'`
 
 # Docker
-Fedora includes podman, which can be set up to act like docker.
-To run `docker compose`, there needs to be a wrapper to handle the compose files.
+Fedora includes podman, which can be set up to [act like docker](https://fedoramagazine.org/use-docker-compose-with-podman-to-orchestrate-containers-on-fedora/).
+I added a symlink `~/.local/bin/docker -> /usr/bin/podman`
+
+To run `podman compose`, there needs to be a wrapper to handle the compose files.
 podman-compose would do it, if it had support for the `--wait` option.
 
-docker-compose works, I just copied the executable into `~/.docker/cli-plugins/docker-compose`.
-executable: https://github.com/docker/compose
+To use the "offical" docker-compose, `dnf install docker-compose`.
+This will install the docker-compose plugin (in `/usr/libexec/docker/cli-plugins/docker-compose`)
+and `docker-compose-switch` which adds `/usr/bin/docker-compose` and translates `docker-compose` commands
+to the `docker compose` variant.
+
+Since `docker` translates to `/usr/bin/podman` this will run `podman compose` which in turn picks up the
+plugin. One downside is that the podman compose wrapper hardcode disables BUILDKIT.
+So if my project needs buildkit, I invoke the plugin directly through an `alias docker-compose="/usr/libexec/docker/cli-plugins/docker-compose"` allowing me to set `DOCKER_BUILDKIT=1`.
 
 ## Podman
 ### Can't connect to host after IP change
