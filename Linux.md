@@ -19,9 +19,12 @@ This will install the docker-compose plugin (in `/usr/libexec/docker/cli-plugins
 and `docker-compose-switch` which adds `/usr/bin/docker-compose` and translates `docker-compose` commands
 to the `docker compose` variant.
 
+## Buildkit
 Since `docker` translates to `/usr/bin/podman` this will run `podman compose` which in turn picks up the
 plugin. One downside is that the podman compose wrapper hardcode disables BUILDKIT.
 So if my project needs buildkit, I invoke the plugin directly through an `alias docker-compose="/usr/libexec/docker/cli-plugins/docker-compose"` allowing me to set `DOCKER_BUILDKIT=1`.
+
+Note that this will spin up a builkit container to do the build.
 
 ## Podman
 ### Can't connect to host after IP change
