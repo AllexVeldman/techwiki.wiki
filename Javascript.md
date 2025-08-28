@@ -8,7 +8,7 @@ A lot of tools in the javascript eco system work in a similar way:
   - does `<insert feature here>`
   - translates the DSL to plain javascript
 
-Another options is taking in plain javascript and outputting javascript.
+Another option is taking in plain javascript and outputting javascript.
 
 # Typescript
 - Adds type hints to javascript.
