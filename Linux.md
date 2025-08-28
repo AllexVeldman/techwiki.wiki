@@ -30,6 +30,9 @@ To auto-start the podman daemon whenever something connects to a socket ,you'll 
 This will trigger `podman.service`.
 To check it's status: `systemctl status --user podman.service`
 
+To point regular docker-compose to the podman socket:
+`export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock`
+
 # SELinux
 ## Docker container bind-mount volumes
 When run non-privileged containers, accessing mounted volumes will cause a `permission denied` error.
