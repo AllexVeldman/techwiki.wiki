@@ -20,16 +20,18 @@ Makes the boundry between js and html fuzzy.
 I did not run into too much issues transpiling react so I'm not entirely sure how that works.
 
 # Webpack
-Goes through your import tree and bundles all js files it run's into into one.
+Goes through your import tree and bundles all js files it runs into, into one.
 
 Loaders can extend this by transpiling files before they hit webpack itself.
 This allows you to, for example, run typescript before bundling.
 
 Generally you'll need to add the generated filename into an html page.
-the most simple version is `html_webpack_plugin`, taking a template html file
+The most simple version is `html_webpack_plugin`, taking a template html file
 and adding the needed script/style/link elements to it.
+This requires your to specify the javascript `entry` separately from the html.
 
-`html-bundler-webpack-plugin` is an alternative that will take html files and use it to determine the entry points.
+`html-bundler-webpack-plugin` is an alternative that will take html files,
+search for `<link>`, `<script>`, and `<img>` elements and use them to determine the entry points.
 This allows very easy per-page bundling.
 
 # Babel
