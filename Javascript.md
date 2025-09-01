@@ -15,6 +15,17 @@ Another option is taking in plain javascript and outputting javascript.
 - Can validate these typehints
 - Can strip the typehints from the code to get plain js.
 
+## `tsconfig.json`
+To configure typescript you'll need a `tsconfig.json` at the root of your project.
+This is used by typescript and the LSP of your IDE to find, check, and transpile your code.
+
+Most times you'll have applications code and test code, each with their own config requirements.
+To still have your LSP resolve the configs you can use `references` in the main `tsconfig.json` without including any
+files itself.
+Then add the separate configs with whatever settings you need for each file type.
+
+TODO: figure out why and how to use `composite`.
+
 # React
 Makes the boundry between js and html fuzzy.
 I did not run into too much issues transpiling react so I'm not entirely sure how that works.
