@@ -79,11 +79,17 @@ https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-se
 
 # LSP
 
-# Show current LSP capabilities
+## Show current LSP capabilities
 `:lua =vim.lsp.get_active_clients()[1].server_capabilities`
 
-## Per-project settings
-neovim allows executing files in the cwd named `.nvim.lua` on startup.
+## C++
+To make the [clangd](https://clangd.llvm.org/) LSP work I need to have the `compile_commands.json`.
+In CMake this can be done as `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1`.
+
+If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC`.
+
+# Per-project settings
+Neovim allows executing files in the cwd named `.nvim.lua` on startup.
 This will run after normal init.
 
 `vim.o.exrc = true`
@@ -110,11 +116,29 @@ lspconfig.rust_analyzer.setup {
   }
 }
 ```
-## C++
-To make the [clangd](https://clangd.llvm.org/) LSP work I need to have the `compile_commands.json`.
-In CMake this can be done as `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1`.
-
-If the build dir is not `$SRC` or `$SRC/build`, symlink the output file to `$SRC`.
+Configure neotest-jest to match on a specific pattern
+```lua
+-- Configure neotest-jest to match on test.ts(x)
+require("neotest").setup({
+  adapters = {
+    require('neotest-jest')({
+      isTestFile = function(file_path)
+        if not file_path then
+          return false
+        end
+        -- The default only matches on files with extension, not "test.ts"
+        if file_path:match("test.[jt]sx?$") then
+          return true
+        end
+        if require("neotest-jest.jest-util").defaultIsTestFile(file_path) then
+          return true
+        end
+        return false
+      end
+    }),
+  },
+})
+```
 
 # Show whitespace characters
 - `:set list` enable list mode
