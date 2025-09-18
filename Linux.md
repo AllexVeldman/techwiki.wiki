@@ -28,10 +28,10 @@ Note that this will spin up a builkit container to do the build.
 
 ### Login
 Using the docker plugin directly means docker is the one looking up the credentials, not podman.
-if you `docker login`, this translates to `podman login` which puts your your credentials in `$XDG_RUNTIME_DIR/containers/auth.json` instead of `~/.docker/config.json` so docker won't know how to authenticate.
+if you `docker login`, this translates to `podman login` which puts your your credentials in `$XDG_RUNTIME_DIR/containers/auth.json` instead of `$HOME/.docker/config.json` so docker won't know how to authenticate.
 
-To solve this, copy `$XDG_RUNTIME_DIR/containers/auth.json` to `~/.docker/config.json`, or simlink them.
-Another option is to set `REGISTRY_AUTH_FILE="~/.docker/config.json" podman login` to tell podman to use that file instead when authenticating.
+To solve this, copy `$XDG_RUNTIME_DIR/containers/auth.json` to `$HOME/.docker/config.json`, or simlink them.
+Another option is to set `REGISTRY_AUTH_FILE="$HOME/.docker/config.json" podman login` to tell podman to use that file instead when authenticating.
 
 ref: https://docs.podman.io/en/latest/markdown/podman-login.1.html
 
