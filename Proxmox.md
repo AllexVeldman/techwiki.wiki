@@ -98,3 +98,21 @@ I ran into an `eth1` defined in `/etc/network/interfaces` within the container w
 resulting in errors in the `networking.service` unit on boot preventing the network interface from coming up.
 
 Removing the entry manually solved the issue.
+
+# Proxmox Backup Server
+PBS allows for more finegrained control over backups and can be used by other systems using the proxmox-backup-client.
+
+## Setup with NAS
+Although "they" say this is not ideal, I want the backup server to utilize my NAS storage instead of giving it its own hardware.
+I run PBS in it's own LXC container on proxmox with the NFS share mounted inside the container.
+
+Due to changes made to ownership permissions on init, an error will be show if you create a datastore directly from the NFS mount.
+What I did instead is:
+- unmount NFS
+- create the datastore at the mount location
+- move the resulting `.chunks/` and `.lock` to another dir
+- mount the NFS
+- move back the files
+
+This will complain about not being able to retain the file permissions due to the NFS user mapping (Squash) settings.
+regardless of the messages this will give you a working datastore.
