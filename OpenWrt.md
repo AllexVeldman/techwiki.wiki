@@ -85,10 +85,17 @@ https://www.wireguard.com/#conceptual-overview
 
 On the "client", when making a request, `AllowedIPs` determines if and to what Peer the request should be sent.
 So `AllowedIPs = 0.0.0.0/0, ::/0` would route all IPv4 and IPv6 requests to the configured Peer.
+`AllowedIPs = 192.168.1.0/24` would match all traffic on the `192.168.1.x` subnet and route it to the Peer.
 
-On the "server", when a request comes in from a client over the wireguard interface, the `AllowedIPs` determines if that clients IP is allowed to make requests from that interface. So if the client has an IP of `192.168.6.2`, `AllowedIPs = 192.168.6.1/24` would allow the request to continue. 
+On the "server", when a request comes in from a client over the wireguard interface, the `AllowedIPs` determines if that clients IP is allowed to make requests from that interface. So if the client configured an IP of `192.168.6.2/32` on the wireguard interface, `AllowedIPs = 192.168.6.2/32` would allow the request to continue.
+Note however that this is also used to determine what to send to the connected client, if you use `AllowedIPs = 192.168.6.2/24`, all `192.168.6.x` traffic would be sent to the client.
 
-This works both ways, so adding `AllowedIPs = 0.0.0.0/0` on the "server" side would route all traffic originating at the server to the configured peer. So don't do this on your main router as it will kill your access to the router itself, don't ask how I know.
+So this works both ways, so adding `AllowedIPs = 0.0.0.0/0` on the "server" side would route all traffic originating at the server to the configured peer. So don't do this on your main router as it will kill your access to the router itself, don't ask how I know.
+
+When configuring multiple Peers on the server, make sure the `AllowedIPs` of the Peers don't overlap, otherwise traffic will be sent to the first match, which is probably not what you intended.
+
+To connect two LAN networks, so for example routing all traffic from one router through a second router, you might need to enable NAT (masquerading) on the "source" side like you would on a WAN interface.
+This allows multiple devices to be routed over the wireguard connection while still only needing a single IP in the "server" `AllowedIPs`.
 
 To run a wireguard server on your OpenWrt router:
 (https://openwrt.org/docs/guide-user/services/vpn/wireguard/server#luci_web_interface_instructions)
