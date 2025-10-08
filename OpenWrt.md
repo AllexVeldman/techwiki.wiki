@@ -81,6 +81,12 @@ In summary:
 # Wireguard
 https://www.wireguard.com/#conceptual-overview
 
+To run a wireguard server on your OpenWrt router:
+(https://openwrt.org/docs/guide-user/services/vpn/wireguard/server#luci_web_interface_instructions)
+
+One thing I noticed is that you'll need to restart the created interface when making changes.
+
+## AllowedIPs
 `AllowedIPs` acts both as a routing table and access control, on both sides of the tunnel.
 
 On the "client", when making a request, `AllowedIPs` determines if and to what Peer the request should be sent.
@@ -94,10 +100,7 @@ So this works both ways, so adding `AllowedIPs = 0.0.0.0/0` on the "server" side
 
 When configuring multiple Peers on the server, make sure the `AllowedIPs` of the Peers don't overlap, otherwise traffic will be sent to the first match, which is probably not what you intended.
 
+## NAT
 To connect two LAN networks, so for example routing all traffic from one router through a second router, you might need to enable NAT (masquerading) on the "source" side like you would on a WAN interface.
 This allows multiple devices to be routed over the wireguard connection while still only needing a single IP in the "server" `AllowedIPs`.
 
-To run a wireguard server on your OpenWrt router:
-(https://openwrt.org/docs/guide-user/services/vpn/wireguard/server#luci_web_interface_instructions)
-
-One thing I noticed is that you'll need to restart the created interface when making changes.
