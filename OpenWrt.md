@@ -104,3 +104,11 @@ When configuring multiple Peers on the server, make sure the `AllowedIPs` of the
 To connect two LAN networks, so for example routing all traffic from one router through a second router, you might need to enable NAT (masquerading) on the "source" side like you would on a WAN interface.
 This allows multiple devices to be routed over the wireguard connection while still only needing a single IP in the "server" `AllowedIPs`.
 
+## Linux UI
+I can't get wireguard configured when using the (gnome ?) VPN UI..
+To not need it, put your config in `/etc/wireguard/<wg interface name>.conf`
+and then run `wg-quick up <wg interface name>`.
+
+Note that the VPN will show up in the the UI while active.
+Just disabling the VPN in the UI makes it disapear but it leaves some config intact,
+so you'll have to `wg-quick down <gw interface name>` to clean properly.
