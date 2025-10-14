@@ -15,6 +15,10 @@ open both files side-by-side (`C-w v`)
 # wrap/unwrap lines
 `:set nowrap`
 
+# refine search in telescope live_grep
+When `live_grep`ing, `<C-space>` to fuzzy refine the results list.
+This allows filtering down to specific files without figuring out how to pass `--glob` to ripgrep.
+
 # plugin changed setting
 To find what is changing a setting, run `:verbose set <setting>`.
 This will show what last set the value, for example:
