@@ -1,3 +1,6 @@
+# Best commit message
+https://dhwthompson.com/2019/my-favourite-git-commit
+
 # pre-commit
 `.pre-commit-config.yaml` useful for most repos I work on:
 
