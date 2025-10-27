@@ -36,6 +36,10 @@ conceallevel=2
 If the selection has surrounding content on the same line this seems to not work, in that case copy the content to a new line.
 `:'<,'>w !jq '.'`
 
+# Edit command (with keymaps) before executing
+When running a command (`:` or `/`), you normally can't use regular keymaps.
+To switch to a edit mode where you can, press `<Ctrl> + F`
+
 # Find and replace one-by-one
 - Search as normal (`/`, `n`)
 - when on the instance you want to replace, 'cgn' to change the search result in visual mode.
