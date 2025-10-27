@@ -38,7 +38,7 @@ If the selection has surrounding content on the same line this seems to not work
 
 # Edit command (with keymaps) before executing
 When running a command (`:` or `/`), you normally can't use regular keymaps.
-To switch to a edit mode where you can, press `<Ctrl> + F`
+To switch to a edit mode where you can, press `C-f`.
 
 # Find and replace one-by-one
 - Search as normal (`/`, `n`)
