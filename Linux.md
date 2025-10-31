@@ -82,6 +82,12 @@ To stop the gnome-keyring from messing up, disable its autostart entry:
 https://wiki.gnome.org/Projects(2f)GnomeKeyring(2f)Ssh.html
 https://askubuntu.com/questions/580783/cant-get-rid-of-gnome-ssh-agent/585212#585212
 
+### Newer GNOME version (shipped with Fedora 43)
+the ssh-agent is now moved to gcr in the form of `gcr-ssh-agent` started by the user-service `gcr-ssh-agent.service`, triggered by `gcr-ssh-agent.socket`.
+
+The above is no longer needed, instead this socket/service needs to not start.
+To to so in a persistant way you'll need to mask both (`systemctl mask --user gcr-ssh-agent.service`)
+
 ## SSH into a machine that is running an old openssl version.
 Newer openssl versions disallow some older key types/lengths.
 Some errors I encountered:
