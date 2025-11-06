@@ -1,3 +1,24 @@
+# Fedora
+## New kernel installs don't apply
+https://community.frame.work/t/tracking-psa-possible-fedora-bug-after-updating-kernel-system-still-defaults-to-booting-old-kernel/43246/5
+
+- check which kernel is running: `uname -r`
+- list available kernels: `sudo grubby --info=ALL | grep ^kernel`
+- check default index of kernel to use: `sudo grubby --default-index`, mine was `2` instead of `0`
+- change default index, will pre-select a different kernel to use on boot: `sudo grubby --set-default-index=0`
+- update the default kernel when a new one is installed:
+
+`/etc/sysconfig/kernel`
+```
+# UPDATEDEFAULT specifies if new-kernel-pkg should make
+# new kernels the default
+UPDATEDEFAULT=yes
+
+# DEFAULTKERNEL specifies the default kernel package type
+DEFAULTKERNEL=kernel-core
+```
+
+
 # Simple live-reloading webserver
 When editing an HTML website you can get a live-reloading preview using [live-server](https://github.com/tapio/live-server)
 
