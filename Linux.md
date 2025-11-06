@@ -18,6 +18,7 @@ UPDATEDEFAULT=yes
 DEFAULTKERNEL=kernel-core
 ```
 
+ref: [red hat docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/5/html/deployment_guide/ch-sysconfig#s2-sysconfig-kernel)
 
 # Simple live-reloading webserver
 When editing an HTML website you can get a live-reloading preview using [live-server](https://github.com/tapio/live-server)
