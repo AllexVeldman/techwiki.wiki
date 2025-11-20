@@ -20,6 +20,19 @@ DEFAULTKERNEL=kernel-core
 
 ref: [red hat docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/5/html/deployment_guide/ch-sysconfig#s2-sysconfig-kernel)
 
+## Screen freezes
+Observed in Fedora 43.
+
+Laptop screen freezes, external monitor still works.  
+To remedy for now, reload amd drivers: `sudo cat /sys/kernel/debug/dri/1/amdgpu_gpu_recover`  
+To fix, [disable PSR](https://www.kernel.org/doc/html/latest/gpu/amdgpu/driver-core.html#c.DC_DEBUG_MASK):
+`sudo grubby --update-kernel=DEFAULT --args="amdgpu.dcdebugmask=0x10"` and reboot.
+
+Check current running kernal params: `cat /proc/cmdline`  
+Check current grub settings: `sudo grubby --info DEFAULT`
+
+ref: [gitlab issue](https://gitlab.freedesktop.org/drm/amd/-/issues/4141)
+
 # Simple live-reloading webserver
 When editing an HTML website you can get a live-reloading preview using [live-server](https://github.com/tapio/live-server)
 
