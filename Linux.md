@@ -27,6 +27,7 @@ Laptop screen freezes, external monitor still works.
 To remedy for now, reload amd drivers: `sudo cat /sys/kernel/debug/dri/1/amdgpu_gpu_recover`  
 To fix, [disable PSR](https://www.kernel.org/doc/html/latest/gpu/amdgpu/driver-core.html#c.DC_DEBUG_MASK):
 `sudo grubby --update-kernel=DEFAULT --args="amdgpu.dcdebugmask=0x10"` and reboot.
+use `--update-kernel=ALL` to apply to all current and future kernels.
 
 Check amdgpu logs: `journalctl -k -g amdgpu`  
 Check current running kernal params: `cat /proc/cmdline`  
