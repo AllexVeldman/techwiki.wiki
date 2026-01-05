@@ -56,6 +56,10 @@ https://neovim.io/doc/user/pattern.html#%2Fmagic
 ### Match `*` non-greedy
 use `{-}` instead of `*` when using `\v`
 
+# replace selection with evaluated result
+This executes the selected text as lua and replaces it with the result
+`c<C-r>=eval(@")<CR>`
+
 # [Macro] Surround visual selected text
 - Select text to surround
 - `q1` start recording macro `1`
