@@ -89,6 +89,17 @@ https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-se
 
 `:'<,'>norm! @a` Visual select lines, then `:norm! @a` to run macro in register `a` on all selected lines
 
+# Edit macro
+Macros are stored in registries, just like yanks.
+So to edit one:
+- open a temp buffer: `:enew`
+- paste the macro in register `a`: `"ap`
+- edit the macro
+- yank the macro back into register `a`: `"ayy`
+
+# Copy one register to another
+`:let @a=@b`
+
 # LSP
 
 ## Show current LSP capabilities
