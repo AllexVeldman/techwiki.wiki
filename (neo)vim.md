@@ -60,21 +60,25 @@ use `{-}` instead of `*` when using `\v`
 This executes the selected text as lua and replaces it with the result
 `c<C-r>=eval(@")<CR>`
 
-# [Macro] Surround visual selected text
+# Macros
+Macros start recording using `q<register>` and stop with another `q`.
+To execute: `@<register>`, to repeat the last macro: `@@`.
+
+## Surround visual selected text
 - Select text to surround
-- `q1` start recording macro `1`
+- `qa` start recording macro `a`
 - `c<prefix><C-R>"<suffix><Esc>`
 - `q` stop recording
 
 For example, to wrap selection in `$``$` when working on LaTex in github markdown:
 ```q1c$`<C-R>"`$<Esc>q```
 
-## Same thing, as a keymap
+### Same thing, as a keymap
 This tends to work a little more stable than the macro version.
 
 ```vim.keymap.set('v', '4', 'c$`<C-r>"`$<Esc>', { desc = 'Wrap selection with $``$' })```
 
-# [Macro] Do math on a number
+## Do math on a number
 `qa"xywciw<C-R>=@x*0.8<CR><ESC>q`
 - `qa` (optional) start recording macro `a`
 - `"xyw` yank word into buffer `x`
@@ -84,7 +88,7 @@ This tends to work a little more stable than the macro version.
 - `<ESC>` exit insert mode
 - `q` (optional) end macro
 
-# Execute macro on multiple lines
+## Execute macro on multiple lines
 https://stackoverflow.com/questions/390174/in-vim-how-do-i-apply-a-macro-to-a-set-of-lines
 
 `:'<,'>norm! @a` Visual select lines, then `:norm! @a` to run macro in register `a` on all selected lines
