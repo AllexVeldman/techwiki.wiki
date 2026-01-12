@@ -8,3 +8,9 @@ Includes the C calls.
   `perf record -g python -X perf <python command>`
 - Show the profile data.  
   `perf report`
+
+# PyO3
+When compiling PyO3, it looks for which `libpython` to link to.
+When building your package using `maturin`, linking is disabled, breaking binaries, tests, and examples.[^1]
+
+[^1]: https://pyo3.rs/main/building-and-distribution#the-pyo3_build_extension_module-environment-variable
