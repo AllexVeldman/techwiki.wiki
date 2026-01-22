@@ -106,7 +106,7 @@ PBS allows for more finegrained control over backups and can be used by other sy
 Although "they" say this is not ideal, I want the backup server to utilize my NAS storage instead of giving it its own hardware.
 I run PBS in it's own LXC container on proxmox with the NFS share mounted inside the container.
 
-Due to changes made to ownership permissions on init, an error will be show if you create a datastore directly from the NFS mount.
+Due to changes made to ownership permissions on init, an error will be shown if you create a datastore directly from the NFS mount.
 What I did instead is:
 - unmount NFS
 - create the datastore at the mount location
