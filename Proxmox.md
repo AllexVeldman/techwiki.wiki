@@ -116,3 +116,5 @@ What I did instead is:
 
 This will complain about not being able to retain the file permissions due to the NFS user mapping (Squash) settings.
 regardless of the messages this will give you a working datastore.
+
+Garbage collection does not work though, to be continued..
