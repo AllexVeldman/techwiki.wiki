@@ -118,3 +118,18 @@ This will complain about not being able to retain the file permissions due to th
 regardless of the messages this will give you a working datastore.
 
 Garbage collection does not work though, to be continued..
+
+### iSCSI
+[ref](https://forum.proxmox.com/threads/playground-time-virtual-pbs-with-iscsi-backend.88395/)
+
+- `apt-get install open-iscsi`
+- set `node.startup = automatic` in `/etc/iscsi/iscsid.conf`
+- Discover iSCSI targets: `iscsiadm --mode discovery --portal <IP> --type sendtargets`
+- Add the node: `iscsiadm -m node --targetname=<IQN> --login`
+- Show session, including which disk it is using `iscsiadm -m session -P 3`
+- Create a partition on the new drive `fdisk /dev/<device>`
+- Format partition as EXT4 `mkfs.ext4 /dev/<device>1`
+- `mkdir /mnt/nas`
+- `mount /dev/<device>1 /mnt/nas`
+- Add to `/etc/fstab` for the mount: `/dev/<device>1 /mnt/nas ext4 _netdev 0 0`
+- In PBS UI, add datastore
