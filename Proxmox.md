@@ -133,3 +133,6 @@ Garbage collection does not work though, to be continued..
 - `mount /dev/<device>1 /mnt/nas`
 - Add to `/etc/fstab` for the mount: `/dev/<device>1 /mnt/nas ext4 _netdev 0 0`
 - In PBS UI, add datastore
+
+If the node does not login on startup, even though you set `node.startup=automatic1 in the iscsid.conf,
+it might be that the node itself marked as manual, check the corresponding file in `/var/lib/iscsi/nodes/` and set `node.startup=automatic` there if needed.
