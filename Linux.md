@@ -187,8 +187,14 @@ or
 `guvcview` install using dnf, not flatpack.
 Fixes the red face of the hardware defaults in a framework laptop.
 
+# Rename files (`mmv`)
+`mmv 'prefix*suffix' 'new-prefix#1new-suffix'`
+
 # Add zero-padded index to files in directory
 `ls -v | cat -n | while read n f; do mv -n "$f" "$(printf "%02d" $n) $f"; done`
+
+# subtract x from a number in a filename
+`rename -v 's/S02E(\d+)/sprintf "S02E%02d", $1 -98/e' -- *.mkv`
 
 # Edit filenames in vim
 - `ls | vim -`
