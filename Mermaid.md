@@ -45,3 +45,46 @@ flowchart LR
 flowchart LR
     A["$$f_i$$"]
 ```
+
+## classDef edges
+
+<pre>
+```mermaid
+flowchart LR
+    A e1@-->|foo|B
+    A e2@-->|bar|B
+
+    class e1 red
+    class e2 red
+
+    classDef red color:red
+```
+</pre>
+
+```mermaid
+flowchart LR
+    A e1@-->|foo|B
+    A e2@-->|bar|B
+
+    class e1 red
+    class e2 red
+
+    classDef red color:red
+```
+
+## make node link
+<pre>
+```mermaid
+flowchart LR
+    A -->|foo|B
+
+    click A "https://example.com"
+```
+</pre>
+
+```mermaid
+flowchart LR
+    A -->|foo|B
+
+    click A "https://example.com"
+```
