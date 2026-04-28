@@ -57,7 +57,7 @@ flowchart LR
     class e1 red
     class e2 red
 
-    classDef red color:red
+    classDef red color:red,stroke:#ff3
 ```
 </pre>
 
@@ -69,8 +69,10 @@ flowchart LR
     class e1 red
     class e2 red
 
-    classDef red color:red
+    classDef red color:red,stroke:#ff3
 ```
+
+[ref](https://mermaid.ai/open-source/syntax/flowchart.html#styling-and-classes)
 
 ## make node link
 <pre>
