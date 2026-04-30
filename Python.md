@@ -12,6 +12,11 @@ Includes the C calls.
 - Show the profile data.  
   `perf report`
 
+## firefox profiler
+The output of `perf record` can also be loaded into firefox profiler.
+First convert it `perf script -F +pid > /tmp/test.perf`.
+Then open that file using https://profiler.firefox.com
+
 # PyO3
 When compiling PyO3, it looks for which `libpython` to link to.
 When building your package using `maturin`, linking is disabled, breaking binaries, tests, and examples.
@@ -44,3 +49,5 @@ Ensure you are building the release profile.
 When your pyproject.toml is setup properly, you should be able to run
 `RUSTFLAGS="-C force-frame-pointers=yes -C symbol-mangling-version=v0" pip install . --force-reinstall`
 in your virtualenv to get a build with frame-pointers.
+
+[ref](https://doc.rust-lang.org/cargo/reference/profiles.html)
