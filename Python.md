@@ -3,7 +3,8 @@ Includes the C calls.
 [ref](https://docs.python.org/3/howto/perf_profiling.html)
 
 - Make sure Python is installed with frame-pointers, the JIT way is too slow.  
-  `CFLAGS="-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer" pyenv install <version>`
+  `CFLAGS="-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer" pyenv install <version>`  
+  If you set `LD_LIBRARY_PATH` (for example due to pyo3), make sure to unset it during install.
 - Check if your python is installed with frame-pointers.  
   `python -m sysconfig | grep 'no-omit-frame-pointer'`
 - Run your program with perf.  
