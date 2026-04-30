@@ -31,12 +31,12 @@ If these don't match, something is wrong.
 This can happen for some reason (https://github.com/PyO3/pyo3/issues/1576) in PyEnv.
 
 By using a venv during the build, the linking step is solved.  
-This however does not solve the run, which requires `LD_LIBRARY_PATH` to be set correctly.
+This however does not solve running rust binaries (like `cargo test` and `cargo run`), which requires `LD_LIBRARY_PATH` to be set correctly.
 When using the system python version, there is no issue.  
 When using an alternative location, which is not searched by `ldd`, you'll have to provide the `LD_LIBRARY_PATH`.
 
 So to tie everything together, when using poetry:  
-`LD_LIBRARY_PATH=$(poetry run python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))') poetry run cargo t`
+`LD_LIBRARY_PATH=$(poetry run python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))') poetry run cargo test`
 
 ## Profiling python + rust
 Using `perf` we can profile both python and rust code together.
