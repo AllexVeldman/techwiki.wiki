@@ -8,7 +8,7 @@ Includes the C calls.
 - Check if your python is installed with frame-pointers.  
   `python -m sysconfig | grep 'no-omit-frame-pointer'`
 - Run your program with perf.  
-  `perf record -g python -X perf <python command>`
+  `perf record -F max -g python -X perf <python command>`
 - Show the profile data.  
   `perf report`
 
@@ -32,3 +32,15 @@ When using an alternative location, which is not searched by `ldd`, you'll have 
 
 So to tie everything together, when using poetry:  
 `LD_LIBRARY_PATH=$(poetry run python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))') poetry run cargo t`
+
+## Profiling python + rust
+Using `perf` we can profile both python and rust code together.
+
+First make sure the Python you are using was build with frame-pointers enabled, see previous section.
+
+To enable frame-pointers in rust, set `RUSTFLAGS="-C force-frame-pointers=yes -C symbol-mangling-version=v0"` during the build.
+
+Ensure you are building the release profile.
+When your pyproject.toml is setup properly, you should be able to run
+`RUSTFLAGS="-C force-frame-pointers=yes -C symbol-mangling-version=v0" pip install . --force-reinstall`
+in your virtualenv to get a build with frame-pointers.
