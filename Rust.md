@@ -27,3 +27,33 @@ If the derive macro needs the Trait it impls, for example calling the trait on s
 within the crate defining the Trait this would result in a `use of unresolved module or unlinked crate` error.
 
 To resolve this, put the Trait in its own crate, or add `pub extern crate self as <public name of the crate>;` to lib.rs.
+
+#### doctest
+To doctest this with the Trait, you also need to add the `extern crate` there:
+
+```python
+/// Trait used for structs/enums to show a Python __repr__
+///
+/// This Trait can be derived for structs/enums with named fields.
+///
+/// ```
+/// # extern crate _suppy_core;
+/// # fn main(){
+/// use pyrepr_derive::PyRepr;
+/// use crate::pyrepr::PyRepr as _;
+///
+/// #[derive(PyRepr)]
+/// struct MyStruct{
+///     field1: u32,
+///     foo: f64,
+/// }
+///
+/// let x = MyStruct{field1:1, foo:4.2};
+/// assert_eq!(x.repr(), "MyStruct(field1=1, foo=4.2)");
+///
+/// # }
+/// ```
+pub trait PyRepr {
+    fn repr(&self) -> String;
+}
+```
