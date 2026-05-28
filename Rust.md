@@ -18,3 +18,12 @@ To prevent both, set `rust-analyzer.cargo.allTargets=false` in the LSP config.
 https://github.com/AllexVeldman/techwiki/wiki/(neo)vim#per-project-settings
 
 This does not solve rust-analyzer resolving the wrong return type for `esp_hal::init()` which, according to rust-analyzer, resolves to `esp32h2::Peripherals` while in reality it resolves to `esp_hal::peripherals::Peripherals`.
+
+## Derive macros
+### Define a Trait and derive macro with just two crates
+You can't define a Trait and derive for that trait in the same crate, the macro needs a crate on its own.
+
+If the derive macro needs the Trait it impls, for example calling the trait on sub-structs, you need to refer to the Trait by its public name.
+within the crate defining the Trait this would result in a `use of unresolved module or unlinked crate` error.
+
+To resolve this, put the Trait in its own crate, or add `pub extern crate self as <public name of the crate>;` to lib.rs.
