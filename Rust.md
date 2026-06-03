@@ -47,7 +47,6 @@ To doctest this with the Trait, you also need to add the `extern crate` there:
 /// # extern crate _suppy_core;
 /// # fn main(){
 /// use pyrepr_derive::PyRepr;
-/// use crate::pyrepr::PyRepr as _;
 ///
 /// #[derive(PyRepr)]
 /// struct MyStruct{
