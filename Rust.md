@@ -44,7 +44,7 @@ To doctest this with the Trait, you also need to add the `extern crate` there:
 /// This Trait can be derived for structs/enums with named fields.
 ///
 /// ```
-/// # extern crate _suppy_core;
+/// # extern crate my_crate;
 /// # fn main(){
 /// use pyrepr_derive::PyRepr;
 ///
