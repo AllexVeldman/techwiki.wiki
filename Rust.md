@@ -28,6 +28,13 @@ within the crate defining the Trait this would result in a `use of unresolved mo
 
 To resolve this, put the Trait in its own crate, or add `pub extern crate self as <public name of the crate>;` to lib.rs.
 
+### Let `use Trait` resolve both the Trait and the derive
+Traits and derive macros are tracked separalty by rust, so adding a derive with the same name in the Trait module would resolve to both:
+```rust
+// Ensure a `use pyrepr::PyRepr` exposes both the Trait and the derive macro
+pub use pyrepr_derive::PyRepr;
+```
+
 #### doctest
 To doctest this with the Trait, you also need to add the `extern crate` there:
 
