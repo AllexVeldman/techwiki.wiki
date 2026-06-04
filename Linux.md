@@ -91,6 +91,8 @@ To point regular docker-compose to the podman socket:
 `export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock`
 
 # SELinux
+resources:
+- https://developers.redhat.com/articles/2025/04/11/my-advice-selinux-container-labeling#6__run_container_with_selinux_separation_disabled_
 ## Docker container bind-mount volumes
 When run non-privileged containers, accessing mounted volumes will cause a `permission denied` error.
 
