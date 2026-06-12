@@ -199,12 +199,19 @@ Format of this file and more info: `:help dap-configuration`
 # Tree-sitter
 ref: https://tree-sitter.github.io/tree-sitter/index.html
 
+## Parsers
 Neovim looks for parsers in [runtimepath](https://neovim.io/doc/user/options/#'runtimepath')`/parser/` for parser `.so` files.
-generally on linux this would be `~/.local/share/nvim/site/parser/`, this is also where `nvim-treesitter` used to write the compiled parsers to.
+generally on linux this would be `~/.local/share/nvim/site/parser/`, this is also where `nvim-treesitter` used to write the compiled parsers to, or `~/.config/nvim/parser/` if you have pre-compiled parsers.
 
-Install 3rd-party paresers:
+Install 3rd-party parsers:
 - git checkout parser repo in cache dir 
   `git clone --depth 1 --branch v0.24.2 https://github.com/tree-sitter/tree-sitter-rust.git`
 - `tree-sitter build` into `parser/` directory `tree-sitter build -o "${XDG_DATA_HOME:-"$HOME/.local/share"}/nvim/site/parser/rust.so" tree-sitter-rust/`
 - clean cache
-- get queries (?)
+
+## Queries
+To use highlights from tree-sitter you'll need a `<config>/queries/<lang>/highlights.scm`.
+
+To see what highlighting is applied: `:Inspect`, or `Inspect!` for more details.
+
+To see the parsed tree: `InspectTree`.
