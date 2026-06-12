@@ -195,3 +195,16 @@ Format of this file and more info: `:help dap-configuration`
   ]
 }
 ```
+
+# Tree-sitter
+ref: https://tree-sitter.github.io/tree-sitter/index.html
+
+Neovim looks for parsers in [runtimepath](https://neovim.io/doc/user/options/#'runtimepath')`/parser/` for parser `.so` files.
+generally on linux this would be `~/.local/share/nvim/site/parser/`, this is also where `nvim-treesitter` used to write the compiled parsers to.
+
+Install 3rd-party paresers:
+- git checkout parser repo in cache dir 
+  `git clone --depth 1 --branch v0.24.2 https://github.com/tree-sitter/tree-sitter-rust.git`
+- `tree-sitter build` into `parser/` directory `tree-sitter build -o "${XDG_DATA_HOME:-"$HOME/.local/share"}/nvim/site/parser/rust.so" tree-sitter-rust/`
+- clean cache
+- get queries (?)
