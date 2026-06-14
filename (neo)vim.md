@@ -215,3 +215,9 @@ To use highlights from tree-sitter you'll need a `<config>/queries/<lang>/highli
 To see what highlighting is applied: `:Inspect`, or `Inspect!` for more details.
 
 To see the parsed tree: `InspectTree`.
+
+# Telescope
+pickers/fuzzy finders/preview
+
+## List all available pickers
+`:lua require('telescope.builtin').builtin()`
