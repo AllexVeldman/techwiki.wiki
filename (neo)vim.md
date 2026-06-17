@@ -1,3 +1,5 @@
+My config: https://github.com/AllexVeldman/.workshop/tree/main/nvim/.config/nvim
+
 # pretty-print a table
 `:vim.pretty_print(<>)`
 
