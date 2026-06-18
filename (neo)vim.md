@@ -8,11 +8,13 @@ open both files side-by-side (`C-w v`)
 `:windo diffthis`
 
 ## 3-way merge
-- `:Git` to open the git status.
-- on the conflicted file, `dv` to open 3-way vertical diff.
-- `]c` to jump through the changes
-- on a conflict `d2o` to pick the left, `d3o` to pick th right.
-- `Ctrl-w o` to close all other windows
+From cli:
+- `git mergetool --tool nvimdiff`.
+- `]c` to go to hunk.
+- in the bottom window: `:diffget <buffer>` to apply one of the change, use tab to select one.
+- `:wq` to write and exit, marks file as merged.
+- `:cq` to abort merge tool.
+
 
 # wrap/unwrap lines
 `:set nowrap`
