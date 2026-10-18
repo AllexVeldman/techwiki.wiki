@@ -1,5 +1,5 @@
 # Disclaimer
-This is just my own system keeping track of all the things I needed, do your own research.
+This is just our system keeping track of all the things we needed, don't use this as-is, do your own research.
 
 # System components
 - 2x Pylontech US5000
@@ -40,14 +40,47 @@ flowchart TD
 # Configuration
 UX is not great here, some parts can be done through VictronConnect, some directly on the Cerbo web interface, some need VEConfigure (which is windows only...)
 
+## Initial setup
 - Connect everything, leave AC disconnected.
 - On pylontech, switch on all batteries. Press red SW button on master to tun batteries on. DC bus should now be ~48V.
 - Connect to Cerbo in VictronConnect and setup wifi connection.
-- Connect to web UI on LAN IP.
-- Batteries should show up in Cargo now.
+- Connect to Cerbo web UI on LAN IP.
+- Batteries should show up in Cerbo device list.
 - Update Cerbo firmware.
 - Switch on Multiplus (I = on, II = Carger-only).
-- ...
+- Inverter should show up in Cerbo device list
+- Connect Cerbo to Victron Remote Management (VRM), allows remote access to connected devices.
+- Update firmware of Multiplus, follow instructions in VRM
+  - Needs VEConfigure to re-upload the configuration file when done, so get your windows PC here.
+
+## Cerbo GX settings
+Battery charge settings will be communicated through the systems using DVCC.
+
+- Settings > DVCC
+  - DVCC: ON
+  - Shared Voltage Sense: OFF
+  - Shared Temperature Sense: OFF
+
+## VEConfigure settings (ESS)
+To deliver power back to the grid, a grid code needs to be configured together with the ESS Assistant.
+
+After ESS Assistant setup, check the charge settings:
+- Battery type: Lithium
+- Charge curve: Fixed
+- Absorption voltage: 52.0V
+- **Float voltage: 51.0V**
+- Absorption time: 1 Hr
+
+ESS System settings:
+- Battery system: Externally managed LiFePo4
+- Sustain voltage: 48V
+- Dynamic cut-off values: all values 46V
+- Restart offset: 1.2V
+
+## Cerbo GX ESS Settings:
+- Mode - Optimized with BatteryLife: Excess PV used to charge battery, battery powers load when lack of PV.
+- Grid metering: external meter
+- Limit inverter power: limit DC draw, applies to total of all multis connected
 
 # References
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
@@ -56,3 +89,4 @@ UX is not great here, some parts can be done through VictronConnect, some direct
 - [Grid meter](https://www.victronenergy.com/media/pg/Energy_Meter_VM-3P75CT_Manual/en/index-en.html)
 - [ESS](https://www.victronenergy.com/live/ess:start)
 - [VE.CAN cable](https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable)
+- [Assistants](https://www.victronenergy.com/live/assistants:start)
