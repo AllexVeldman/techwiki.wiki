@@ -87,6 +87,7 @@ ESS System settings:
 - [Cerbo GX Manual](https://www.victronenergy.com/media/pg/Cerbo_GX/en/index-en.html)
 - [Multiplus-ii Manual](https://www.victronenergy.com/media/pg/MultiPlus-II_230V/en/index-en.html)
 - [Grid meter](https://www.victronenergy.com/media/pg/Energy_Meter_VM-3P75CT_Manual/en/index-en.html)
+- [EVC](https://www.victronenergy.com/media/pg/EV_Charging_Station_NS/en/index-en.html)
 - [ESS](https://www.victronenergy.com/live/ess:start)
 - [VE.CAN cable](https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable)
 - [Assistants](https://www.victronenergy.com/live/assistants:start)
