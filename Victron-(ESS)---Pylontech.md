@@ -53,5 +53,6 @@ UX is not great here, some parts can be done through VictronConnect, some direct
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
 - [Cerbo GX Manual](https://www.victronenergy.com/media/pg/Cerbo_GX/en/index-en.html)
 - [Multiplus-ii Manual](https://www.victronenergy.com/media/pg/MultiPlus-II_230V/en/index-en.html)
+- [Grid meter](https://www.victronenergy.com/media/pg/Energy_Meter_VM-3P75CT_Manual/en/index-en.html)
 - [ESS](https://www.victronenergy.com/live/ess:start)
 - [VE.CAN cable](https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable)
