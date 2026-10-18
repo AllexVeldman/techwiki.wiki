@@ -82,6 +82,17 @@ ESS System settings:
 - Grid metering: external meter
 - Limit inverter power: limit DC draw, applies to total of all multis connected
 
+# EV Charger
+The EVC connects to the Cerbo over MQTT, no need for a separate broker though the Cerbo runs one.
+
+- On Cerbo: Settings > Integrations > MQTT Devices > Activate
+- On EVC: General > GX device
+  - Communication: Enabled
+  - Type: MQTT
+  - Discover > select device > Pair > Save
+
+
+
 # References
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
 - [Cerbo GX Manual](https://www.victronenergy.com/media/pg/Cerbo_GX/en/index-en.html)
