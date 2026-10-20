@@ -53,13 +53,7 @@ UX is not great here, some parts can be done through VictronConnect, some direct
 - Update firmware of Multiplus, follow instructions in VRM
   - Needs VEConfigure to re-upload the configuration file when done, so get your windows PC here.
 
-## Cerbo GX settings
-Battery charge settings will be communicated through the systems using DVCC.
 
-- Settings > DVCC
-  - DVCC: ON
-  - Shared Voltage Sense: OFF
-  - Shared Temperature Sense: OFF
 
 ## VEConfigure settings (ESS)
 To deliver power back to the grid, a grid code needs to be configured together with the ESS Assistant.
@@ -77,10 +71,19 @@ ESS System settings:
 - Dynamic cut-off values: all values 46V
 - Restart offset: 1.2V
 
-## Cerbo GX ESS Settings:
-- Mode - Optimized with BatteryLife: Excess PV used to charge battery, battery powers load when lack of PV.
-- Grid metering: external meter
-- [Limit inverter power](https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html#UUID-46d07eb6-7e0a-d2f8-20f2-a8b6eed61b1d): limit DC draw, applies to total of all multis connected
+## Cerbo GX settings
+Battery charge settings will be communicated through the systems using DVCC.
+
+- Settings > System Setup > Charge Control:
+  - DVCC: ON
+  - Shared Voltage Sense: OFF
+  - Shared Temperature Sense: OFF
+- Settings > System Setup > ESS:
+  - [Mode](https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html#UUID-9da5aea1-7c3d-d801-4a02-ae9feecf6d0f) - Optimized with BatteryLife: Excess PV used to charge battery, battery powers load when lack of PV.
+  - Grid metering: external meter
+  - [Limit inverter power](https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html#UUID-46d07eb6-7e0a-d2f8-20f2-a8b6eed61b1d): limit DC draw, applies to total of all multis connected
+- Settings > Devices > Multiplus:
+  - [Grid Current Limit]()
 
 # EV Charger
 The EVC connects to the Cerbo over MQTT, no need for a separate broker though the Cerbo runs one.
