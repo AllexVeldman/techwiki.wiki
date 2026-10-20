@@ -83,7 +83,7 @@ Battery charge settings will be communicated through the systems using DVCC.
   - Grid metering: external meter
   - [Limit inverter power](https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html#UUID-46d07eb6-7e0a-d2f8-20f2-a8b6eed61b1d): limit DC draw, applies to total of all multis connected
 - Settings > Devices > Multiplus:
-  - [Grid Current Limit]()
+  - [Grid Current Limit](https://www.victronenergy.com/media/pg/Cerbo_GX/en/ve-bus-inverter-charger-monitoring.html#UUID-90a8f1f6-352b-d750-2483-a040c04c8503)
 
 # EV Charger
 The EVC connects to the Cerbo over MQTT, no need for a separate broker though the Cerbo runs one.
