@@ -80,7 +80,7 @@ ESS System settings:
 ## Cerbo GX ESS Settings:
 - Mode - Optimized with BatteryLife: Excess PV used to charge battery, battery powers load when lack of PV.
 - Grid metering: external meter
-- Limit inverter power: limit DC draw, applies to total of all multis connected
+- [Limit inverter power](https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html#UUID-46d07eb6-7e0a-d2f8-20f2-a8b6eed61b1d): limit DC draw, applies to total of all multis connected
 
 # EV Charger
 The EVC connects to the Cerbo over MQTT, no need for a separate broker though the Cerbo runs one.
