@@ -107,3 +107,4 @@ The EVC connects to the Cerbo over MQTT, no need for a separate broker though th
 - [Assistants](https://www.victronenergy.com/live/assistants:start)
 - [GX + SolarEdge](https://www.victronenergy.com/live/venus-os:gx_solaredge)
 - [Android GX WiFi Display](https://www.victronenergy.com/media/pg/Android_GX_WiFi_Display/en/index-en.html)
+- [Assign phase feature](https://community.victronenergy.com/t/feature-request-set-phase-of-mp-ii/37556)
