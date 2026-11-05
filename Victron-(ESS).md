@@ -94,7 +94,15 @@ The EVC connects to the Cerbo over MQTT, no need for a separate broker though th
   - Type: MQTT
   - Discover > select device > Pair > Save
 
+When configured as an "Opportunity Load" in GX and enableing "auto" mode, the EVC starts charging once there is more excess solar available than the minimum charge current.
+Note that the actual excess solar power needed depends on if the EVC is connected 1 or 3 phase.
+- In 1 phase, 1x6A (~1400W) is enough to start charging.  
+- In 3 phase, 3x6A (~4000W) is needed to start charging.
 
+When disabling opportunity loads, the EVC will internally determine when to start charging based on home battery SoC, which can consume battery power, depending on [Allow Battery/Grid power for Auto mode](https://www.victronenergy.com/media/pg/EV_Charging_Station_NS/en/setup,-configuration---operation.html#UUID-fd32ebd6-5234-bc3c-2658-c2ab07d4855e) and [Allow low excess solar power for auto mode](https://www.victronenergy.com/media/pg/EV_Charging_Station_NS/en/setup,-configuration---operation.html#UUID-fd32ebd6-5234-bc3c-2658-c2ab07d4855e).
+
+So if you want to charge from a smaller solar system, and have the option to charge faster when needed, you need a way to switch between 1 and 3 phase.
+There is a [community post](https://community.victronenergy.com/t/charging-an-ev-with-excess-solar-switching-between-1p-and-3p/21181/15) about this setup which I have not tried.
 
 # References
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
