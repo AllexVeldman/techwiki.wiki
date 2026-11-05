@@ -102,7 +102,7 @@ Note that the actual excess solar power needed depends on if the EVC is connecte
 When disabling opportunity loads, the EVC will internally determine when to start charging based on home battery SoC, which can consume battery power, depending on [Allow Battery/Grid power for Auto mode](https://www.victronenergy.com/media/pg/EV_Charging_Station_NS/en/setup,-configuration---operation.html#UUID-fd32ebd6-5234-bc3c-2658-c2ab07d4855e) and [Allow low excess solar power for auto mode](https://www.victronenergy.com/media/pg/EV_Charging_Station_NS/en/setup,-configuration---operation.html#UUID-fd32ebd6-5234-bc3c-2658-c2ab07d4855e).
 
 So if you want to charge from a smaller solar system, and have the option to charge faster when needed, you need a way to switch between 1 and 3 phase.
-There is a [community post](https://community.victronenergy.com/t/charging-an-ev-with-excess-solar-switching-between-1p-and-3p/21181/15) about this setup which I have not tried.
+There is a [community post](https://community.victronenergy.com/t/charging-an-ev-with-excess-solar-switching-between-1p-and-3p/21181/15) about this setup which I have not tried. [Guide](https://communityarchive.victronenergy.com/storage/attachments/evcs-phasenumschaltung.pdf)
 
 # References
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
