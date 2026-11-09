@@ -104,6 +104,9 @@ When disabling opportunity loads, the EVC will internally determine when to star
 So if you want to charge from a smaller solar system, and have the option to charge faster when needed, you need a way to switch between 1 and 3 phase.
 There is a [community post](https://community.victronenergy.com/t/charging-an-ev-with-excess-solar-switching-between-1p-and-3p/21181/15) about this setup which I have not tried. [Guide](https://communityarchive.victronenergy.com/storage/attachments/evcs-phasenumschaltung.pdf)
 
+Set the "multiple relay charging" register: `pipx run modbus_cli <IP>:50200 5100=1`.
+The port depends on if GX communication is using MQTT or ModBus.
+
 # References
 - [Victron + Pylontech](https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom#victron_pylontech_up2500_us2000_c_d_us3000_us3000c_us5000_us5000b_uf5000_pelio-l_up5000_phantom-s_force-l1_l2)
 - [Cerbo GX Manual](https://www.victronenergy.com/media/pg/Cerbo_GX/en/index-en.html)
@@ -116,3 +119,4 @@ There is a [community post](https://community.victronenergy.com/t/charging-an-ev
 - [GX + SolarEdge](https://www.victronenergy.com/live/venus-os:gx_solaredge)
 - [Android GX WiFi Display](https://www.victronenergy.com/media/pg/Android_GX_WiFi_Display/en/index-en.html)
 - [Assign phase feature](https://community.victronenergy.com/t/feature-request-set-phase-of-mp-ii/37556)
+- [EVC ModBus registers](https://www.victronenergy.com/upload/documents/EVCS-Modbus-TCP-register-list-v3.9.xlsx)
